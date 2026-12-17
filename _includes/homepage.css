@@ -1,0 +1,176 @@
+:root {
+  --global-theme-color: #1674a5;
+  --global-hover-color: #075781;
+  --global-text-color: #283640;
+  --global-text-color-light: #586b79;
+  --global-divider-color: #dce7ed;
+  --ink: #142b3c;
+  --sky: #e3f4fc;
+  --figure-width: clamp(144px, 20vw, 192px);
+}
+
+body {
+  font: 400 16px/1.6 "Roboto", system-ui, sans-serif;
+}
+.container { padding-inline: 24px; }
+#navbar { padding-inline: 0; }
+#navbar .navbar-menu-list { margin: 0; gap: 1.65rem; }
+#navbar .navbar-collapse-main { justify-content: flex-start; }
+#navbar .nav-link { font-size: .94rem; padding-inline: 0; }
+#navbar .nav-link:hover, #navbar .nav-link:focus-visible { color: var(--global-theme-color); }
+#about, #about h2 { scroll-margin-top: 5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+#about h1, #about h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+  color: var(--ink);
+}
+#about h1 { font-size: clamp(2.25rem, 5vw, 3rem); margin: 0 0 1.2rem; }
+#about h1 span {
+  color: var(--global-text-color-light);
+  font: 400 .48em "Songti SC", "Noto Serif CJK SC", serif;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+#about article > p { margin: 0 0 .85rem; text-wrap: pretty; }
+#about article > p a:not(:first-child),
+#about a[href^="mailto:"], #about .table a:last-child, footer a { white-space: nowrap; }
+#about h2 {
+  clear: both;
+  font-size: 1.85rem;
+  padding-top: 1.75rem;
+  margin: 0 0 1rem;
+}
+#about .profile { width: clamp(150px, 22vw, 210px); margin: .4rem 0 0 3rem; }
+#about .profile figure { margin: 0; }
+.profile img { display: block; aspect-ratio: 1; border-radius: 8px; }
+.social .contact-icons {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  font-size: 1.55rem;
+  margin-top: .5rem;
+}
+.social .contact-icons a { display: grid; place-items: center; width: 36px; height: 36px; }
+.social .contact-icons a:focus-visible i::before { color: var(--global-theme-color); }
+
+/* Keep the figure box uniform while zooming the image at its intrinsic ratio. */
+.publications { margin-top: 1.5rem; }
+.publications ol.bibliography li { margin-bottom: 1.9rem; }
+.publications ol.bibliography li:last-child { margin-bottom: 0; }
+.publications .bibliography .row {
+  display: grid;
+  grid-template-columns: var(--figure-width) minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+  margin: 0;
+}
+.publications .bibliography .row > div { max-width: none; padding: 0; margin: 0; }
+.publications .abbr figure { margin: 0; }
+.publications .abbr picture {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 1.7;
+  border: 1px solid var(--global-divider-color);
+  border-radius: 5px;
+  padding: 10px 4px 4px;
+}
+.publications .abbr img.preview {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: none !important;
+}
+.medium-zoom-overlay, img.medium-zoom-image--opened { z-index: 1100; }
+img.preview.medium-zoom-image--opened {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+.publications ol.bibliography li .abbr abbr {
+  position: absolute;
+  top: -.6rem;
+  left: .5rem;
+  max-width: max-content;
+  font-size: .75rem;
+  font-weight: 500;
+  padding: .23rem .5rem;
+  color: #185f87 !important;
+  background: var(--sky);
+}
+.publications ol.bibliography li .title {
+  font-size: 1.1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: .25rem;
+  text-wrap: balance;
+}
+.publications .author, .publications .periodical { font-size: .94rem; line-height: 1.55; }
+.publications ol.bibliography li .author > em {
+  border: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.publications .periodical, .publications .periodical em { color: var(--global-text-color-light); }
+.publications .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .3rem; }
+.publications ol.bibliography li .links a.btn {
+  padding: 0;
+  margin: 0;
+  font-size: .9rem;
+  font-weight: 500;
+  color: var(--global-theme-color);
+  border: 0;
+}
+.publications ol.bibliography li .links a.btn:hover { color: var(--global-hover-color); text-decoration: underline; }
+.publications .links a.btn:focus-visible { outline: 2px solid var(--global-theme-color); }
+.publications + p small { color: var(--global-text-color-light); }
+#about .table { margin: 0; }
+#about .table th, #about .table td { padding: .4rem 0; line-height: 1.55; }
+#about .table th {
+  width: calc(var(--figure-width) + 1.6rem);
+  font-size: .92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--global-text-color-light);
+  font-variant-numeric: tabular-nums;
+}
+footer.sticky-bottom { font-size: .825rem; padding-block: 1.5rem; }
+footer.sticky-bottom .container { color: var(--global-text-color-light); }
+
+@media (max-width: 760px) {
+  #about .profile { margin-left: 1.5rem; }
+  #navbar .navbar-menu-list { gap: 1rem; }
+}
+@media (max-width: 639px) {
+  .container, #navbar > .container { padding-inline: 20px; }
+  #about { margin-top: -1.4rem; }
+  #about .profile { float: none !important; width: 144px; margin: 0 auto 1rem; }
+  .social .contact-icons { font-size: 1.3rem; }
+  #about h1 { text-align: center; font-size: 2rem; }
+  #about h2 { font-size: 1.65rem; padding-top: 1.35rem; }
+  .publications .bibliography .row { grid-template-columns: 30% 1fr; gap: .22rem .9rem; }
+  .publications .bibliography .row > div:not(.abbr) { display: contents; }
+  .publications .abbr picture { aspect-ratio: 1.55; padding: 10px 2px 2px; }
+  .publications ol.bibliography li .title { font-size: 1.02rem; text-wrap: pretty; }
+  .publications .author, .publications .periodical, .publications .links { grid-column: 1 / -1; }
+  .publications .author { margin-top: .25rem; }
+  .publications .periodical:not(:has(em)) { display: none; }
+  .publications .links { gap: 1.35rem; margin-top: 0; }
+  .publications ol.bibliography li .links a.btn { padding: .25rem 0; }
+  #about .table th, #about .table td { display: block; width: 100%; }
+  #about .table th { padding: .3rem 0 0; }
+  #about .table td { padding: .1rem 0 .8rem; }
+}
+@media (max-width: 575px) {
+  #navbar .navbar-menu-list { gap: .1rem; }
+  #navbar .navbar-toggler { padding: .6rem 0 .6rem 1rem; }
+  #navbar .nav-link { padding-block: .5rem; }
+}

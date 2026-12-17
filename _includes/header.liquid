@@ -32,4 +32,11 @@
       </div>
     </div>
   </nav>
+  <script>
+    document.getElementById("navbarNav").addEventListener("click", (event) => {
+      if (event.target.closest("a.nav-link")) {
+        document.querySelector('#navbar [data-nav-toggle][aria-expanded="true"]')?.click();
+      }
+    });
+  </script>
 </header>
